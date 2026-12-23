@@ -1,4 +1,4 @@
-// npm run images: redraws public/og, the icons and src/site/lib/fits.json. Run it after adding or
+// npm run images: redraws public/og, public/preview.jpg, the icons and src/site/lib/fits.json. Run it after adding or
 // changing a shader. The results are committed, so a normal build doesn't need a browser.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { collect } from '../test/chrome.js'

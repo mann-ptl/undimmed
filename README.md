@@ -2,6 +2,8 @@
 
 24 animated shader backgrounds for React and any web app. Each one runs on WebGL or in plain JavaScript and draws the same picture, so visitors without a GPU see the same hero as everyone else.
 
+![UNDIMMED, above a grid of all its shaders, each labeled with its name](https://raw.githubusercontent.com/mann-ptl/undimmed/main/public/preview.jpg)
+
 ```sh
 npm install undimmed
 ```
@@ -54,7 +56,7 @@ npm run dev
 | `npm run test:browser` | Tests starting, updating, removing, slow machines and losing the graphics card in a real page. Needs Chrome |
 | `npm run test:parity` | Draws every shader on WebGL and in JavaScript and compares the pixels. Needs Chrome |
 | `npm run test:site` | Builds the site and repeats the checks that search engines and is-agentic.com make |
-| `npm run images` | Redraws the social images and icons. Needs Chrome. Run it after changing a shader |
+| `npm run images` | Redraws the social images, the preview above and the icons. Needs Chrome. Run it after changing a shader |
 
 | Folder | What is in it |
 | --- | --- |

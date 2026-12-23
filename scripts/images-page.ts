@@ -1,4 +1,4 @@
-// Draws the social images and icons with the library's own CPU renderer, and measures the titles.
+// Draws the social images, the README's preview and the icons with the library's own CPU renderer, and measures the titles.
 import '@fontsource-variable/archivo/wdth.css'
 import type { Shader } from 'undimmed'
 import { fit, type Fit } from '../src/site/lib/fit'
@@ -43,17 +43,32 @@ for (const word of [...catalog.map((c) => c.name), 'Undimmed', 'WebGL', 'No GPU'
 }
 
 const files: Record<string, string> = {}
+const shade = (ctx: CanvasRenderingContext2D, ground: string, from: number, to: number, alpha: string) => {
+  const scrim = ctx.createLinearGradient(0, from, 0, to)
+  scrim.addColorStop(0, ground + alpha)
+  scrim.addColorStop(1, ground + '00')
+  ctx.fillStyle = scrim
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+}
+const headline = (ctx: CanvasRenderingContext2D, title: string, x: number, y: number, space: number, largest = Infinity) => {
+  // Canvas only knows named widths, so take the nearest and scale the rest of the way.
+  const named = ([[62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded']] as const)
+    .toSorted((a, b) => Math.abs(a[0] - fits[title].stretch) - Math.abs(b[0] - fits[title].stretch))[0][1]
+  const size = Math.min(space / fits[title].em, largest)
+  ctx.font = `800 ${size}px "Archivo Variable"`
+  ctx.fontStretch = named
+  ctx.letterSpacing = `${size * -0.025}px`
+  const word = title.toUpperCase()
+  const width = fits[title].em * size
+  ctx.setTransform(width / ctx.measureText(word).width, 0, 0, 1, x, y)
+  ctx.fillText(word, 0, 0)
+}
 const social = (file: string, slug: string, title: string, line: string) => {
   const entry = catalog.find((c) => c.slug === slug)!
   const { canvas, ctx } = draw(slug, 1200, 630)
   const ground = entry.colors[entry.dye[0]]
-  for (const [from, to, alpha] of [[630, 260, 'b0'], [0, 170, 'd0']] as const) {
-    const scrim = ctx.createLinearGradient(0, from, 0, to)
-    scrim.addColorStop(0, ground + alpha)
-    scrim.addColorStop(1, ground + '00')
-    ctx.fillStyle = scrim
-    ctx.fillRect(0, 0, 1200, 630)
-  }
+  shade(ctx, ground, 630, 260, 'b0')
+  shade(ctx, ground, 0, 170, 'd0')
   ctx.fillStyle = entry.tone === 'dark' ? '#ffffff' : '#0b0b0c'
   ctx.font = '650 34px "Archivo Variable"'
   ctx.letterSpacing = '-0.8px'
@@ -63,21 +78,40 @@ const social = (file: string, slug: string, title: string, line: string) => {
     ctx.fillText('Undimmed', 1156, 74)
     ctx.textAlign = 'left'
   }
-  // Canvas only knows named widths, so take the nearest and scale the rest of the way.
-  const named = ([[62.5, 'extra-condensed'], [75, 'condensed'], [87.5, 'semi-condensed'], [100, 'normal'], [112.5, 'semi-expanded'], [125, 'expanded']] as const)
-    .toSorted((a, b) => Math.abs(a[0] - fits[title].stretch) - Math.abs(b[0] - fits[title].stretch))[0][1]
-  const size = Math.min(1112 / fits[title].em, 360)
-  ctx.font = `800 ${size}px "Archivo Variable"`
-  ctx.fontStretch = named
-  ctx.letterSpacing = `${size * -0.025}px`
-  const word = title.toUpperCase()
-  const width = fits[title].em * size
-  ctx.setTransform(width / ctx.measureText(word).width, 0, 0, 1, 40, 584)
-  ctx.fillText(word, 0, 0)
+  headline(ctx, title, 40, 584, 1112, 360)
   files[`og/${file}.jpg`] = canvas.toDataURL('image/jpeg', 0.84)
 }
 social('home', 'fluted', 'Undimmed', 'Hero shaders that don’t need a GPU')
 for (const c of catalog) social(c.slug, c.slug, c.name, c.kind)
+
+// The README's preview: the name, then every shader, six to a row, with a short last row stretched to fill.
+const banner = 500
+const preview = Object.assign(document.createElement('canvas'), { width: 2400, height: banner + Math.ceil(catalog.length / 6) * 300 })
+const wall = preview.getContext('2d')!
+headline(wall, 'Undimmed', 40, 458, 2312)
+// Each letter is filled with its own shader. Keep to bright ones: a dark fill loses the letter.
+const stretch = wall.getTransform().a
+const edges = Array.from({ length: 9 }, (_, i) => 40 + stretch * wall.measureText('UNDIMMED'.slice(0, i)).width)
+wall.resetTransform()
+wall.globalCompositeOperation = 'source-atop'
+for (const [i, slug] of ['lava', 'wash', 'caustics', 'blinds', 'chrome', 'meander', 'bloom', 'dunes'].entries())
+  wall.drawImage(draw(slug, Math.ceil(edges[i + 1] - edges[i]), banner).canvas, edges[i], 0)
+wall.globalCompositeOperation = 'destination-over'
+wall.fillStyle = '#060608'
+wall.fillRect(0, 0, 2400, banner)
+catalog.forEach((c, i) => {
+  const row = Math.floor(i / 6)
+  const width = 2400 / Math.min(6, catalog.length - row * 6)
+  const { canvas, ctx } = draw(c.slug, width, 300)
+  shade(ctx, c.colors[c.dye[0]], 300, 170, 'd0')
+  ctx.fillStyle = c.tone === 'dark' ? '#ffffff' : '#0b0b0c'
+  ctx.font = '650 38px "Archivo Variable"'
+  ctx.letterSpacing = '-0.8px'
+  ctx.fillText(c.name, 22, 276)
+  wall.drawImage(canvas, (i % 6) * width, banner + row * 300)
+})
+files['preview.jpg'] = preview.toDataURL('image/jpeg', 0.84)
+
 for (const size of [180, 192, 512]) files[`icon-${size}.png`] = draw('eclipse', size, size, false).canvas.toDataURL('image/png')
 
 await fetch('/results', { method: 'POST', body: JSON.stringify({ fits, files }) })
