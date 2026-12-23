@@ -33,7 +33,7 @@ export function Landing() {
         <p className="lead">
           Every shader is a short file of scalar GLSL. The build turns it into a fragment shader and into a
           JavaScript loop, so a machine without a GPU gets the same math and not a stand-in gradient. A test
-          draws all {catalog.length} both ways and compares every pixel.
+          draws each one both ways and compares every pixel.
         </p>
         <div className="outputs">
           <Code label="You write" copy={false}>{format(example, 44)}</Code>
@@ -74,7 +74,7 @@ export function Landing() {
           </mask>
           <rect x="-3000" y="-3000" width="7000" height="7000" mask="url(#cut)" />
         </svg>
-        <span>See all {catalog.length} components</span>
+        <span>See all components</span>
       </Link>
     </>
   )

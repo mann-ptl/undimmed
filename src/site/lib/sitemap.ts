@@ -68,7 +68,7 @@ Don't use it for 3D models, image filters, data visualization, video effects or 
 
 const home = `# Undimmed: hero shaders that don't need a GPU
 
-Undimmed is a free, MIT-licensed npm package with ${catalog.length} animated shader backgrounds for React and any other web app. Each one runs on WebGL or in plain JavaScript and draws the same picture.
+Undimmed is a free, MIT-licensed npm package of animated shader backgrounds for React and any other web app. Each one runs on WebGL or in plain JavaScript and draws the same picture.
 
 ${whenToUse}
 
@@ -139,7 +139,7 @@ export const pages: Page[] = [
   {
     path: '/',
     title: 'Undimmed: animated hero shader backgrounds, no GPU needed',
-    description: `${catalog.length} free shader backgrounds for React and any web app. They run on WebGL or plain JavaScript and look the same on machines without a GPU.`,
+    description: 'Free shader backgrounds for React and any web app. They run on WebGL or plain JavaScript and look the same on machines without a GPU.',
     image: og('home'),
     entry: catalog[0],
     markdown: home,
@@ -147,11 +147,11 @@ export const pages: Page[] = [
   },
   {
     path: '/components',
-    title: `${catalog.length} animated shader backgrounds for React and HTML | Undimmed`,
+    title: 'Animated shader backgrounds for React and HTML | Undimmed',
     description: 'Browse every Undimmed background: fluted glass, liquid metal, smoke, aurora, dither, grainy gradients and more. Free to copy and use.',
     image: og('home'),
     entry: catalog[0],
-    markdown: `# Undimmed components\n\n${catalog.length} animated backgrounds. Open one for its code, settings and a prompt for coding agents.\n\n${list}\n`,
+    markdown: `# Undimmed components\n\nEvery animated background. Open one for its code, settings and a prompt for coding agents.\n\n${list}\n`,
     data: [
       crumbs(['Home', '/'], ['Components', '/components']),
       { '@type': 'ItemList', itemListElement: catalog.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${url}/components/${c.slug}` })) },
@@ -246,7 +246,7 @@ export const markdownPath = (path: string) => (path === '/' ? '/index.md' : `${p
 
 export const llms = `# Undimmed
 
-> ${catalog.length} free animated shader backgrounds for React and any web app. They look the same with or without a GPU. Install with \`npm install undimmed\`. MIT license.
+> Free animated shader backgrounds for React and any web app. They look the same with or without a GPU. Install with \`npm install undimmed\`. MIT license.
 
 ${whenToUse}
 

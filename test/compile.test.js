@@ -131,6 +131,6 @@ test('every shader is exported, listed on the site and has its images', () => {
     assert.equal(name.toLowerCase(), slug, `${file}: the name and the file name must match`)
     assert.ok(exports.includes(`export const ${name} = /* @__PURE__ */ hero(${slug})`), `${name} is not exported from src/undimmed/index.ts`)
     assert.ok(catalog.includes(`entry('${name}',`), `${name} is not in src/site/lib/catalog.ts`)
-    assert.ok(name in JSON.parse(widths) && existsSync(new URL(`public/og/${slug}.jpg`, root)), `${name} has no images: run "npm run images"`)
+    assert.ok(name in JSON.parse(widths) && existsSync(new URL(`public/og/${slug}.jpg`, root)), `${name} has no images: run "npm run images -- ${slug}"`)
   }
 })

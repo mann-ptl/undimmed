@@ -2,9 +2,8 @@
 export default {
   /** Public address, no trailing slash. Canonical links, the sitemap and agent prompts are built from it. */
   url: 'https://undimmed.dev',
-  // TODO: set to 'https://github.com/mann-ptl/undimmed', and add the same link as `repository` in package.json.
-  /** Repository address, for example 'https://github.com/you/undimmed'. Links appear once it is set. */
-  repo: '',
+  /** Repository address. Links to it appear only while it is set. Keep `repository` in package.json the same. */
+  repo: 'https://github.com/mann-ptl/undimmed',
   /** Public contact email. The contact page appears once this or `repo` is set. */
   email: '',
 }
