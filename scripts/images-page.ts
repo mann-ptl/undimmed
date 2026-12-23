@@ -7,7 +7,7 @@ import { pack } from '../src/undimmed/attach'
 
 const shaders = import.meta.glob<Shader>('../src/undimmed/shaders/*.ts', { eager: true, import: 'default' })
 
-function draw(slug: string, width: number, height: number, noise = true) {
+function draw(slug: string, width: number, height: number) {
   const shader = shaders[`../src/undimmed/shaders/${slug}.ts`]
   const cell = shader.cell ? 5 : 1
   const small = new OffscreenCanvas(width / cell, height / cell)
@@ -18,7 +18,7 @@ function draw(slug: string, width: number, height: number, noise = true) {
   const ctx = canvas.getContext('2d')!
   ctx.imageSmoothingEnabled = cell === 1
   ctx.drawImage(small, 0, 0, width, height)
-  const grain = noise ? (shader.grain ?? 0.35) * 34 : 0
+  const grain = (shader.grain ?? 0.35) * 34
   const pixels = ctx.getImageData(0, 0, width, height)
   for (let i = 0; i < pixels.data.length; i += 4) {
     const light = (pixels.data[i] + pixels.data[i + 1] + pixels.data[i + 2]) / 765
@@ -112,6 +112,16 @@ catalog.forEach((c, i) => {
 })
 files['preview.jpg'] = preview.toDataURL('image/jpeg', 0.84)
 
-for (const size of [180, 192, 512]) files[`icon-${size}.png`] = draw('eclipse', size, size, false).canvas.toDataURL('image/png')
+// The icons are the favicon on a full square, because phones round the corners themselves.
+const icon = Object.assign(new Image(), { src: '/favicon.svg' })
+await icon.decode()
+for (const size of [180, 192, 512]) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size })
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#07080d'
+  ctx.fillRect(0, 0, size, size)
+  ctx.drawImage(icon, 0, 0, size, size)
+  files[`icon-${size}.png`] = canvas.toDataURL('image/png')
+}
 
 await fetch('/results', { method: 'POST', body: JSON.stringify({ fits, files }) })
