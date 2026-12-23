@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { json } from 'node:stream/consumers'
 import { createServer } from 'vite'
 
-export async function collect(path) {
+export async function collect(path, ...flags) {
   const { promise, resolve, reject } = Promise.withResolvers()
   // As a plugin, so that it comes before Vite's own handlers.
   const inbox = {
@@ -23,7 +23,7 @@ export async function collect(path) {
   await server.listen()
   const profile = mkdtempSync(join(tmpdir(), 'undimmed-'))
   const url = `http://localhost:${server.httpServer.address().port}${path}`
-  const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--enable-unsafe-swiftshader', '--no-first-run', `--user-data-dir=${profile}`, url], { stdio: 'ignore' })
+  const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--enable-unsafe-swiftshader', '--no-first-run', `--user-data-dir=${profile}`, ...flags, url], { stdio: 'ignore' })
   chrome.on('error', reject)
   const timer = setTimeout(() => reject(new Error(`${path} sent no results in 30 seconds`)), 30_000)
   try {

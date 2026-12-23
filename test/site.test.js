@@ -133,3 +133,9 @@ test('script tags name the current version exactly', () => {
     for (const pinned of found) assert.equal(pinned, version, `${file} should use undimmed@${version}`)
   }
 })
+
+test('the build keeps light and dark colors working', () => {
+  // The minifier rewrites light-dark() into variables that stay empty here, because color-scheme is set on <html>.
+  for (const file of readdirSync('dist/assets').filter((name) => name.endsWith('.css')))
+    assert.ok(!readFileSync(`dist/assets/${file}`, 'utf8').includes('--lightningcss'), `${file}: use CanvasText instead of light-dark()`)
+})

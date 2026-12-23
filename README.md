@@ -53,7 +53,7 @@ npm run dev
 | `npm start` | Serves `dist/` on port 3000, or `PORT`. It loads the site once, so restart it after a build |
 | `npm run build:lib` | Builds the npm package into `dist-lib/` |
 | `npm test` | Tests the shader compiler, the settings in shared addresses and the contrast of the page's colors |
-| `npm run test:browser` | Tests starting, updating, removing, slow machines and losing the graphics card in a real page. Needs Chrome |
+| `npm run test:browser` | Tests starting, updating, removing, slow machines and losing the graphics card in a real page, and choosing a shader on the home page. Needs Chrome |
 | `npm run test:parity` | Draws every shader on WebGL and in JavaScript and compares the pixels. Needs Chrome |
 | `npm run test:site` | Builds the site and repeats the checks that search engines and is-agentic.com make |
 | `npm run images` | Redraws the social images, the preview above and the icons. Needs Chrome. Run it after changing a shader |
