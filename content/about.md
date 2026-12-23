@@ -12,6 +12,8 @@ Undimmed takes another route. Each shader is written once, in a small subset of 
 
 Undimmed is for backgrounds. It doesn't load 3D models, apply filters to your images or offer a visual editor. If you need a full 3D scene, three.js is a better choice.
 
-## License
+## Open source
 
-The code is released under the MIT license. You can use it in personal and commercial projects, change it, and ship it without asking or paying.
+The code is [on GitHub]({repo}), and new shaders, fixes and bug reports are welcome.
+
+It is released under the MIT license. You can use it in personal and commercial projects, change it, and ship it without asking or paying.

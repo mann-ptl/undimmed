@@ -21,7 +21,8 @@ export function Explore() {
   return (
     <div className="wall-page">
       <header>
-        <h1 aria-live="polite">{shown.length} components</h1>
+        <h1>Components</h1>
+        <p className="hidden" role="status">{shown.length} shown</p>
         <Choice legend="Background" value={tone} onChange={setTone} options={[['all', 'All'], ['dark', 'Dark'], ['light', 'Light']]} />
         <Choice legend="Renderer" value={renderer} onChange={setRenderer} options={[['auto', 'Automatic'], ['cpu', 'JavaScript only']]} />
       </header>
