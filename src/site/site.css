@@ -31,7 +31,7 @@ button:active { scale: .97; }
 .copy::after { content: 'Copied'; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .solid { background: var(--ink); color: var(--ground); padding: .7rem 1.15rem; font-weight: 650; }
-.solid:hover { background: color-mix(in oklab, var(--ink) 40%, light-dark(#000, #fff)); }
+.solid:hover { background: color-mix(in oklab, var(--ink) 40%, CanvasText); }
 .fill { position: absolute !important; inset: 0; }
 .skip { position: fixed; left: -99rem; z-index: 9; background: var(--ink); color: var(--ground); padding: .75rem 1rem; }
 .skip:focus { left: 0; }
@@ -67,7 +67,8 @@ h2 { font-size: clamp(2.25rem, 5.4vw, 5.25rem); font-weight: 750; font-stretch: 
 .pitch p { margin-top: 1rem; max-width: 25rem; text-wrap: pretty; }
 .pitch .solid { margin-top: 1.25rem; }
 .index { columns: 2; column-gap: 2rem; font-weight: 600; line-height: 1.2; }
-.index button { display: block; font-weight: inherit; line-height: inherit; text-align: left; padding-block: .17rem; opacity: .8; }
+/* Isolated, because opacity alone would lift every name except the current one. On the line between two, each would keep taking the pointer from the other. */
+.index button { display: block; font-weight: inherit; line-height: inherit; text-align: left; padding-block: .17rem; opacity: .8; isolation: isolate; }
 .index button:hover, .index button[aria-pressed='true'] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 /* Room left for the big name once the list above it has been laid out. */
 .lobby { --tallest: calc((max(100svh, 38rem) - 30.5rem) / .74); }

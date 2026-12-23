@@ -88,14 +88,15 @@ function Stage({ entry, onPick }: { entry: Entry; onPick: (entry: Entry) => void
   const [touched, setTouched] = useState(!!chosen.entry)
   const list = useRef<HTMLUListElement>(null)
   const origin = useRef('50% 60%')
+  const aim = useRef({ x: 0, y: 0, frame: 0 })
 
   const pick = (next: Entry, reveal = true) => {
     if (next === entry) return
     onPick(next)
     setLayers((all) => {
       const layer = { id: all.at(-1)!.id + 1, entry: next, origin: origin.current }
-      // The bottom one always covers the page, so when names fly past it's a middle one that goes.
-      return reveal ? [all[0], ...all.slice(1).slice(-2), layer] : [layer]
+      // The bottom one covers the page and the next ones are the furthest open, so when names fly past it's the newest that goes.
+      return reveal ? [...all.slice(0, 3), layer] : [layer]
     })
   }
 
@@ -114,10 +115,28 @@ function Stage({ entry, onPick }: { entry: Entry; onPick: (entry: Entry) => void
     return () => clearTimeout(timer)
   })
 
+  const pass = () => cancelAnimationFrame(aim.current.frame)
+
   const take = (next: Entry, reveal?: boolean) => {
+    pass()
     setTouched(true)
     chosen.entry = next
     pick(next, reveal)
+  }
+
+  // Names on the way to somewhere else don't count: the mouse has to slow to under 12 pixels in 100 ms on one.
+  // It counts frames too, because on a page that froze for 100 ms the mouse only looks still.
+  const settle = (event: React.PointerEvent, next: Entry) => {
+    const { clientX: x, clientY: y } = event
+    if (event.pointerType !== 'mouse') return
+    if (event.type === 'pointermove' && Math.hypot(x - aim.current.x, y - aim.current.y) < 12) return
+    pass()
+    const start = performance.now()
+    const wait = (frames: number) => {
+      aim.current.frame = requestAnimationFrame(() => (frames >= 2 && performance.now() - start >= 100 ? take(next) : wait(frames + 1)))
+    }
+    Object.assign(aim.current, { x, y })
+    wait(1)
   }
 
   return (
@@ -134,13 +153,15 @@ function Stage({ entry, onPick }: { entry: Entry; onPick: (entry: Entry) => void
           <p>Animated backgrounds for React and any web app. They run on WebGL or plain JavaScript and draw the same picture.</p>
           <CopyButton className="solid" text={openPrompt()}>Copy agent prompt</CopyButton>
         </div>
-        <ul className="index" translate="no" ref={list} onPointerLeave={() => setTouched(true)}>
+        <ul className="index" translate="no" ref={list} onPointerEnter={() => setTouched(true)}>
           {catalog.map((c) => (
             <li key={c.slug}>
               <button type="button" aria-pressed={c === entry} onFocus={() => setTouched(true)}
                 // detail is 0 when the click came from the keyboard, which gets the change without the show.
                 onClick={(event) => take(c, event.detail > 0)}
-                onPointerEnter={(event) => event.pointerType === 'mouse' && take(c)}>
+                onPointerEnter={(event) => settle(event, c)}
+                onPointerMove={(event) => settle(event, c)}
+                onPointerLeave={pass}>
                 {c.name}
               </button>
             </li>
