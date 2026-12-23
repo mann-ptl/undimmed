@@ -1,0 +1,118 @@
+{
+  "Fluted": {
+    "stretch": 83.3,
+    "em": 3.35
+  },
+  "Eclipse": {
+    "stretch": 75.5,
+    "em": 3.35
+  },
+  "Smoke": {
+    "stretch": 87.5,
+    "em": 3.35
+  },
+  "Chrome": {
+    "stretch": 70,
+    "em": 3.35
+  },
+  "Lava": {
+    "stretch": 125,
+    "em": 3.295
+  },
+  "Hoop": {
+    "stretch": 111.2,
+    "em": 3.345
+  },
+  "Meander": {
+    "stretch": 62,
+    "em": 3.415
+  },
+  "Bloom": {
+    "stretch": 87.9,
+    "em": 3.345
+  },
+  "Dither": {
+    "stretch": 85.9,
+    "em": 3.345
+  },
+  "Wash": {
+    "stretch": 109.3,
+    "em": 3.35
+  },
+  "Haze": {
+    "stretch": 118.4,
+    "em": 3.345
+  },
+  "Wake": {
+    "stretch": 110.1,
+    "em": 3.35
+  },
+  "Crescent": {
+    "stretch": 62,
+    "em": 3.63
+  },
+  "Prism": {
+    "stretch": 102.7,
+    "em": 3.345
+  },
+  "Dunes": {
+    "stretch": 92.9,
+    "em": 3.345
+  },
+  "Horizon": {
+    "stretch": 67.5,
+    "em": 3.35
+  },
+  "Foliage": {
+    "stretch": 73,
+    "em": 3.35
+  },
+  "Silk": {
+    "stretch": 125,
+    "em": 2.845
+  },
+  "Aurora": {
+    "stretch": 73.8,
+    "em": 3.35
+  },
+  "Blinds": {
+    "stretch": 87.6,
+    "em": 3.345
+  },
+  "Bokeh": {
+    "stretch": 90.4,
+    "em": 3.345
+  },
+  "Ripple": {
+    "stretch": 91,
+    "em": 3.355
+  },
+  "Caustics": {
+    "stretch": 62,
+    "em": 3.4
+  },
+  "Halftone": {
+    "stretch": 62,
+    "em": 3.535
+  },
+  "Undimmed": {
+    "stretch": 62,
+    "em": 3.86
+  },
+  "WebGL": {
+    "stretch": 88.6,
+    "em": 3.35
+  },
+  "No GPU": {
+    "stretch": 84.4,
+    "em": 3.345
+  },
+  "JavaScript": {
+    "stretch": 62,
+    "em": 4.205
+  },
+  "Eclipsed": {
+    "stretch": 63.3,
+    "em": 3.35
+  }
+}
