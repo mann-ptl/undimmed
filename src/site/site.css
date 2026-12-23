@@ -39,7 +39,14 @@ button:active { scale: .97; }
 h2 { font-size: clamp(2.25rem, 5.4vw, 5.25rem); font-weight: 750; font-stretch: 88%; line-height: .96; letter-spacing: -.03em; text-wrap: balance; }
 
 .bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .85rem var(--edge); font-weight: 600; }
-.mark { font-size: clamp(1rem, 4.9vw, 1.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: -.04em; line-height: 1; padding-block: .6rem; }
+.mark { white-space: nowrap; font-size: clamp(.9rem, 4.3vw, 1.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: -.04em; line-height: 1; padding-block: .6rem; }
+/* The bowl is as tall as the small letters, so the light rises above them. */
+.mark svg { height: .9em; margin-right: .172em; vertical-align: -.012em; fill: currentColor; }
+/* The narrowest phones have room for the mark or the name. The name stays for screen readers. */
+@media (max-width: 22rem) {
+  .mark { font-size: 1.5rem; }
+  .mark span { position: absolute; clip-path: inset(50%); }
+}
 .bar nav { display: flex; gap: clamp(.8rem, 2.5vw, 2.25rem); font-size: clamp(.875rem, 3.9vw, 1rem); }
 .bar nav > * { padding-block: .6rem; }
 .bar nav > :hover, .bar nav [aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }

@@ -29,7 +29,9 @@ export function Layout() {
         main.current?.focus()
       }}>Skip to content</a>
       <header className="bar">
-        <Link to="/" className="mark" translate="no" viewTransition>Undimmed</Link>
+        <Link to="/" className="mark" translate="no" viewTransition>
+          <svg viewBox="2 7 60 50" aria-hidden="true"><path d="M11.7 27A20.3 20.3 0 0 1 52.3 27ZM2 27H12A20 20 0 0 0 52 27H62A30 30 0 0 1 2 27Z" /></svg><span>Undimmed</span>
+        </Link>
         <nav aria-label="Main">
           <NavLink to="/components" end viewTransition>Components</NavLink>
           <NavLink to="/docs" viewTransition>Docs</NavLink>
