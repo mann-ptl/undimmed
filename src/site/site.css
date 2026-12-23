@@ -1,0 +1,318 @@
+/* No brand colors: --ground and --ink are mixed from whichever shader is showing (shared.tsx). */
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #0a0d1e; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #fff; }
+:root {
+  --soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --line: color-mix(in oklab, var(--ink) 22%, var(--ground));
+  --plate: color-mix(in oklab, var(--ink) 8%, var(--ground));
+  --edge: clamp(1rem, 2.2vw, 2.25rem);
+  --out: cubic-bezier(.16, 1, .3, 1);
+  --code: ui-monospace, 'SF Mono', 'Cascadia Code', 'DejaVu Sans Mono', monospace;
+  transition: --ground .5s, --ink .5s;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body, h1, h2, p, ul, figure, fieldset, pre { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+body { background: var(--ground); color: var(--ink); font: 450 1rem/1.5 'Archivo Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--ground); }
+main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+a, button, input, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: color-mix(in oklab, var(--ink) 20%, transparent); }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+input, button { font: inherit; color: inherit; accent-color: var(--ink); }
+button { background: none; border: 0; padding: 0; cursor: pointer; transition: scale .16s var(--out); }
+button:active { scale: .97; }
+/* Holds the width of both labels, so nothing moves when one replaces the other. */
+.copy { display: inline-grid; justify-items: center; }
+.copy::before, .copy::after { height: 0; overflow: hidden; visibility: hidden; }
+.copy::before { content: attr(data-label); }
+.copy::after { content: 'Copied'; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.solid { background: var(--ink); color: var(--ground); padding: .7rem 1.15rem; font-weight: 650; }
+.solid:hover { background: color-mix(in oklab, var(--ink) 40%, light-dark(#000, #fff)); }
+.fill { position: absolute !important; inset: 0; }
+.skip { position: fixed; left: -99rem; z-index: 9; background: var(--ink); color: var(--ground); padding: .75rem 1rem; }
+.skip:focus { left: 0; }
+
+h2 { font-size: clamp(2.25rem, 5.4vw, 5.25rem); font-weight: 750; font-stretch: 88%; line-height: .96; letter-spacing: -.03em; text-wrap: balance; }
+
+.bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: .85rem var(--edge); font-weight: 600; }
+.mark { font-size: clamp(1rem, 4.9vw, 1.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: -.04em; line-height: 1; padding-block: .6rem; }
+.bar nav { display: flex; gap: clamp(.8rem, 2.5vw, 2.25rem); font-size: clamp(.875rem, 3.9vw, 1rem); }
+.bar nav > * { padding-block: .6rem; }
+.bar nav > :hover, .bar nav [aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+
+/* A word that is always as wide as its container: the font's width axis does the fitting. */
+/* Letters are hit-tested taller than this tight line, so they would block whatever sits above them. */
+.billboard { pointer-events: none; display: block; container-type: inline-size; width: 100%; position: relative; font-weight: 800; line-height: .74; text-transform: uppercase; white-space: nowrap; }
+.billboard-word { display: block; width: max-content; font-size: min(100cqw / var(--em, 4), var(--tallest, 100vw)); font-stretch: var(--stretch, 100%); letter-spacing: -.025em; margin-left: -.02em; padding-bottom: .01em; visibility: hidden; }
+.billboard-word[data-ready='true'] { visibility: visible; animation: open .6s var(--out); }
+.billboard-probe { position: absolute; visibility: hidden; font-size: 200px; letter-spacing: -.025em; pointer-events: none; }
+@keyframes open { from { font-stretch: 62%; clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -5% -20% -5%); } }
+
+/* Full-screen shader with the interface laid straight on it. The scrims are the page's own ground. */
+.stage { position: relative; isolation: isolate; height: 100svh; min-height: 38rem; overflow: hidden; view-transition-name: stage; display: flex; flex-direction: column; justify-content: space-between; }
+.stage::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, var(--ground), transparent 44%), linear-gradient(to top, color-mix(in oklab, var(--ground) 50%, transparent), transparent 36%); }
+.bench::before { background: linear-gradient(to bottom, color-mix(in oklab, var(--ground) 80%, transparent), transparent 16%), linear-gradient(to top, color-mix(in oklab, var(--ground) 50%, transparent), transparent 40%); }
+/* The introduction and the list of names have to be readable over every shader, so their corners are darker still. */
+.lobby::before { background:
+  radial-gradient(ellipse 44rem 30rem at 0 8rem, color-mix(in oklab, var(--ground) 66%, transparent) 35%, transparent),
+  radial-gradient(ellipse 30rem 30rem at 100% 10rem, color-mix(in oklab, var(--ground) 66%, transparent) 35%, transparent),
+  linear-gradient(to bottom, var(--ground), transparent 44%), linear-gradient(to top, color-mix(in oklab, var(--ground) 50%, transparent), transparent 36%); }
+.stage-top { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 2rem; padding: 5.5rem var(--edge) 0; }
+.pitch { max-width: 31rem; }
+.pitch h1 { font-size: clamp(1.9rem, 3.1vw, 3rem); font-weight: 650; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.pitch p { margin-top: 1rem; max-width: 25rem; text-wrap: pretty; }
+.pitch .solid { margin-top: 1.25rem; }
+.index { columns: 2; column-gap: 2rem; font-weight: 600; line-height: 1.2; }
+.index button { display: block; font-weight: inherit; line-height: inherit; text-align: left; padding-block: .17rem; opacity: .8; }
+.index button:hover, .index button[aria-pressed='true'] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+/* Room left for the big name once the list above it has been laid out. */
+.lobby { --tallest: calc((max(100svh, 38rem) - 30.5rem) / .74); }
+.stage-name { position: relative; z-index: 2; display: block; padding: 0 var(--edge) var(--edge); }
+.about { display: flex; flex-wrap: wrap; gap: .15rem .8em; }
+.about u { text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.about { font-weight: 600; margin-bottom: 1rem; }
+/* Captions sit on bright parts of a shader too, so they bring their own ground. */
+.stage-name > .about, .half p, .next > .about, .back { align-self: start; width: fit-content; background: var(--ground); padding: .35rem .7rem; }
+.iris { animation: iris .55s cubic-bezier(.77, 0, .175, 1); }
+@keyframes iris { from { clip-path: circle(0 at var(--origin)); } to { clip-path: circle(150vmax at var(--origin)); } }
+
+/* Scrollbar.tsx draws this one. Touch screens, high contrast mode and pages without scripts keep their own. */
+.scrollbar { display: none; }
+.scroll, .article > nav { scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+@media (scripting: enabled) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html, .pane pre { scrollbar-width: none; }
+  html::-webkit-scrollbar, .pane pre::-webkit-scrollbar { display: none; }
+  .scrollbar { display: block; position: absolute; z-index: 1; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .scrollbar[data-axis='y'] { inset: 0 0 0 auto; width: 1rem; }
+  .scrollbar[data-axis='x'] { inset: auto 0 0; height: 1rem; }
+  .scrollbar[data-page] { position: fixed; z-index: 8; view-transition-name: scrollbar; }
+  .scrollbar > div { position: relative; }
+  .scrollbar[data-axis='x'] > div { height: 100%; }
+  /* The thumb takes the whole width of the track to grab, and draws a slimmer block inside it. */
+  .scrollbar > div::after { content: ''; position: absolute; background: var(--ink); box-shadow: 0 0 0 1px var(--ground); transition: inset .15s; }
+  .scrollbar[data-axis='y'] > div::after { inset: 3px 3px 3px 8px; }
+  .scrollbar[data-axis='x'] > div::after { inset: 8px 3px 3px; }
+  .scrollbar[data-axis='y']:is(:hover, :active) > div::after { inset-inline-start: 4px; }
+  .scrollbar[data-axis='x']:is(:hover, :active) > div::after { inset-block-start: 4px; }
+}
+
+/* Two renderers, one edge. The divider follows the native range thumb exactly. */
+.compare { --thumb: 4rem; --at: calc(var(--split) * (100% - var(--thumb)) + var(--thumb) / 2); position: relative; isolation: isolate; height: 100svh; min-height: 34rem; overflow: hidden; }
+.half { display: flex; flex-direction: column; justify-content: flex-end; padding: var(--edge); }
+.half::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--ground) 80%, transparent), transparent 50%); }
+.half p { font-weight: 600; margin-bottom: 1rem; font-variant-numeric: tabular-nums; max-width: calc(50vw - 1.5 * var(--edge)); text-wrap: balance; }
+.half.other p { align-self: end; }
+.other { clip-path: inset(0 0 0 var(--at)); }
+.half .billboard { width: calc(50vw - 1.5 * var(--edge)); }
+.other { align-items: flex-end; }
+.compare::after { content: ''; position: absolute; inset-block: 0; left: var(--at); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare > input { appearance: none; position: absolute; z-index: 2; top: 34%; left: 0; width: 100%; height: var(--thumb); margin: 0; background: none; pointer-events: none; }
+.compare > input::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; cursor: ew-resize; background: linear-gradient(var(--ground) 0 0) 42% / 2px 1.1rem no-repeat, linear-gradient(var(--ground) 0 0) 58% / 2px 1.1rem no-repeat, var(--ink); }
+.compare > input::-moz-range-thumb { pointer-events: auto; width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; cursor: ew-resize; background: linear-gradient(var(--ground) 0 0) 42% / 2px 1.1rem no-repeat, linear-gradient(var(--ground) 0 0) 58% / 2px 1.1rem no-repeat, var(--ink); }
+.compare > input:focus-visible { outline: none; }
+.compare > input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); outline-offset: 4px; }
+.compare > input:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.sheet { padding: clamp(5rem, 11vw, 11rem) var(--edge) 0; }
+.lead { max-width: 40rem; margin-top: 1.75rem; font-size: clamp(1.05rem, 1.4vw, 1.3rem); text-wrap: pretty; }
+.outputs { display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); gap: 1px; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.sheet > .solid { margin-top: 2rem; }
+.install { display: grid; gap: 1px; margin-top: clamp(2rem, 4vw, 3.5rem); max-width: 60rem; }
+.install .choice { flex-wrap: wrap; margin-bottom: 1rem; }
+.install[data-way='prompt'] pre { white-space: pre-wrap; max-height: 26rem; overflow-y: auto; }
+.after { margin-top: 1.5rem; font-weight: 600; }
+.after a, .written a { text-decoration: underline; text-underline-offset: .25em; }
+.code { min-width: 0; background: var(--plate); }
+.pane { position: relative; }
+.code figcaption { overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem .5rem; font-weight: 650; }
+.code button { text-decoration: underline; text-underline-offset: .25em; font-weight: 450; }
+.code pre { overflow-x: auto; overscroll-behavior-x: contain; padding: .5rem 1.25rem 1.5rem; font: .8125rem/1.7 var(--code); }
+.comment { color: color-mix(in oklab, var(--ink) 84%, var(--ground)); }
+/* As big as its text, so Scrollbar.tsx sees it change. */
+.code code { display: block; width: max-content; min-width: 100%; }
+.install[data-way='prompt'] code { width: auto; }
+
+.claims { font-size: clamp(1.75rem, 4.1vw, 4rem); font-weight: 700; font-stretch: 88%; line-height: 1.06; letter-spacing: -.03em; display: grid; gap: .7em; }
+.claims li { max-width: 24em; text-wrap: balance; }
+.claims span { color: color-mix(in oklab, var(--ink) 58%, var(--ground)); }
+
+.exit { position: relative; display: block; height: clamp(12rem, 33vw, 40rem); margin-top: clamp(5rem, 10vw, 10rem); overflow: hidden; isolation: isolate; }
+.exit svg { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; fill: var(--ink); }
+.exit text { font-family: 'Archivo Variable'; font-weight: 800; }
+.exit span { color: var(--ground); position: absolute; left: var(--edge); bottom: var(--edge); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+
+/* Explore: one unbroken wall. */
+.wall-page { padding-top: 5.5rem; }
+.wall-page > header { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2.5rem; padding: 0 var(--edge) 1.5rem; }
+.wall-page h1 { font-size: clamp(2.25rem, 5.4vw, 5.25rem); font-weight: 750; font-stretch: 88%; line-height: .9; letter-spacing: -.03em; margin-right: auto; font-variant-numeric: tabular-nums; }
+.choice { display: flex; gap: 1.1rem; font-weight: 600; }
+.choice label { position: relative; }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice span { display: block; padding-block: .35rem; color: var(--soft); }
+.choice :checked + span { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.choice :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 23vw; grid-auto-flow: dense; }
+.wall a { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 1.1rem 1.25rem; color: var(--ink); overflow: hidden; }
+.wall a::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to top, color-mix(in oklab, var(--ground) 78%, transparent), transparent 45%); }
+/* Without hover the captions are always open, and reach further up into the picture. */
+@media (hover: none) {
+  .wall a::after { background: linear-gradient(to top, color-mix(in oklab, var(--ground) 90%, transparent) 25%, transparent 85%); }
+}
+.wall h2, .wall p { position: relative; z-index: 1; }
+.wall h2 { font-size: clamp(1.4rem, 2.3vw, 2.4rem); }
+.wall p { font-weight: 550; display: grid; margin-top: .4rem; }
+.wall a:focus-visible { outline-offset: -5px; outline-width: 3px; }
+@media (hover: hover) {
+  .wall p { max-height: 0; margin: 0; opacity: 0; transition: max-height .4s var(--out), margin .4s var(--out), opacity .25s; }
+  .wall a:hover p, .wall a:focus-visible p { max-height: 3.2rem; margin-top: .4rem; opacity: 1; }
+}
+@media (min-width: 52rem) {
+  .wall[data-tone='all'] li:nth-child(1), .wall[data-tone='all'] li:nth-child(10) { grid-area: span 2 / span 2; }
+  .wall[data-tone='all'] li:nth-child(6), .wall[data-tone='all'] li:nth-child(11) { grid-column: span 2; }
+  /* The last one takes whatever is left of its row, for any number of tiles. */
+  .wall li:last-child:nth-child(4n + 1) { grid-column: span 4; }
+  .wall li:last-child:nth-child(4n + 2) { grid-column: span 3; }
+  .wall li:last-child:nth-child(4n + 3) { grid-column: span 2; }
+}
+
+/* Detail */
+@media (max-height: 60rem) and (min-width: 52rem) {
+  .bench .stage-name { padding-right: calc(17.5rem + 2 * var(--edge)); }
+}
+.bench { justify-content: flex-end; height: 100svh; min-height: 46rem; overflow: clip; }
+/* The panel can be taller than the window. The name stays in view regardless. */
+.bench .stage-name { position: sticky; bottom: 0; }
+/* Once someone changes the colors, any of them can end up behind the name, so its letters bring their own edge. */
+.bench[data-recolored='true'] .billboard-word { text-shadow: 0 0 .12em var(--ground); }
+.back { position: absolute; z-index: 2; top: 5rem; left: var(--edge); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.bench .stage-name { transition: opacity .3s, translate .6s var(--out); }
+.bench[data-bare='true'] .stage-name { opacity: 0; translate: 0 2rem; }
+.bench[data-bare='true']::before { opacity: 0; }
+.panel { outline: 1px solid var(--line); position: absolute; z-index: 3; top: 5rem; right: var(--edge); width: 17.5rem; display: grid; gap: .7rem; padding: 1.1rem; background: var(--ground); }
+.swatches { position: relative; display: flex; height: 3.5rem; margin: -1.1rem -1.1rem .2rem; }
+.swatches label { flex: 1; }
+/* Browsers open their color picker at the input's left edge, which would put the last one outside the window.
+   So every input is as wide as the whole row and shows only its own part of it. */
+.swatches input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; clip-path: inset(0 calc(100% * (1 - (var(--i) + 1) / var(--n)) - 1px) 0 calc(100% * var(--i) / var(--n))); }
+/* The part that is cut away takes the input's own focus ring with it. */
+.swatches label::after { content: ''; position: relative; z-index: 1; display: block; height: 100%; pointer-events: none; outline-offset: -4px; }
+.swatches label:has(:focus-visible)::after { outline: 2px solid var(--ink); box-shadow: inset 0 0 0 4px var(--ground); }
+.swatches input::-webkit-color-swatch-wrapper { padding: 0; }
+.swatches input::-webkit-color-swatch { border: 0; border-radius: 0; }
+.swatches input::-moz-color-swatch { border: 0; border-radius: 0; }
+.slider { display: grid; grid-template-columns: 1fr auto; line-height: 1.25; }
+.slider span { text-transform: capitalize; }
+.slider output { font-variant-numeric: tabular-nums; color: var(--soft); }
+.slider input { appearance: none; grid-column: 1 / -1; width: 100%; height: 1.5rem; margin: 0; background: linear-gradient(color-mix(in oklab, var(--ink) 55%, var(--ground)) 0 0) center / 100% 2px no-repeat; cursor: pointer; }
+.slider input::-webkit-slider-thumb { appearance: none; width: .5rem; height: 1.25rem; background: var(--ink); border: 0; border-radius: 0; transition: scale .16s var(--out); }
+.slider input::-moz-range-thumb { width: .5rem; height: 1.25rem; background: var(--ink); border: 0; border-radius: 0; transition: scale .16s var(--out); }
+.slider input:active::-webkit-slider-thumb { scale: 1.6 1; }
+.slider input:active::-moz-range-thumb { scale: 1.6 1; }
+.readout { font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.panel-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: .2rem; }
+.panel-copy button { padding: .65rem .5rem; font-weight: 650; background: var(--plate); }
+.panel-copy .solid { background: var(--ink); }
+.panel-foot { display: flex; justify-content: space-between; }
+.panel-foot button { text-decoration: underline; text-underline-offset: .25em; padding-block: .25rem; }
+.docs .install { margin-top: 0; }
+.docs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3.5rem, 7vw, 7rem) var(--edge); }
+.docs > div { min-width: 0; }
+.docs h2 { margin-bottom: 1.75rem; }
+.docs p { color: var(--soft); margin-top: .9rem; }
+.docs .lead { color: inherit; margin-top: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 450; color: var(--soft); }
+td:first-child { font-weight: 650; }
+.next { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; height: 70svh; min-height: 24rem; margin-top: clamp(5rem, 10vw, 10rem); padding: var(--edge); color: var(--ink); overflow: hidden; }
+.next > .about, .next > .billboard { z-index: 1; position: relative; }
+.missing { justify-content: flex-end; }
+.missing h1 { font-size: clamp(1.9rem, 3.1vw, 3rem); font-weight: 650; line-height: 1.02; letter-spacing: -.035em; }
+.missing a { text-decoration: underline; text-underline-offset: .3em; }
+
+/* Written pages */
+.article { display: grid; gap: clamp(2rem, 5vw, 5rem); padding-inline: var(--edge); }
+.article[data-index='true'] { grid-template-columns: 14rem minmax(0, 1fr); }
+.article > nav { position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto; font-weight: 600; }
+.article > nav a { display: block; padding-block: .25rem; color: var(--soft); }
+.article > nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+.article { position: relative; padding-top: calc(clamp(15rem, 44svh, 28rem) + 3.5rem); }
+.article > .band { position: absolute; inset: 0 0 auto; height: clamp(15rem, 44svh, 28rem); }
+.article > .band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--ground) 85%, transparent), transparent 45%); }
+/* The same list folded up, where there is no room beside the text. */
+.contents { display: none; font-weight: 600; background: var(--plate); }
+.contents summary { padding: .8rem 1.1rem; cursor: pointer; }
+.contents ul { padding: 0 1.1rem .8rem; }
+.contents a { display: block; padding-block: .4rem; }
+.article article { max-width: 46rem; min-width: 0; }
+.article .code { margin-block: 1.25rem; }
+.written h1 { font-size: clamp(3rem, 8vw, 7.5rem); font-weight: 780; font-stretch: 88%; line-height: .92; letter-spacing: -.035em; margin-bottom: 2rem; text-wrap: balance; }
+.written h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); margin: 3.5rem 0 1rem; scroll-margin-top: 2rem; }
+.written p, .written li { font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.written p + p, .written ul { margin-top: 1rem; }
+.written h1 + p { font-size: 1.3rem; line-height: 1.5; }
+.written ul { list-style: square; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.written code { font: .9em var(--code); background: var(--plate); padding: .1em .35em; }
+.written th { font-size: 1rem; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: clamp(5rem, 10vw, 10rem); padding: 1.5rem var(--edge) 1.75rem; background: var(--ink); color: var(--ground); font-weight: 600; }
+.foot :focus-visible { outline-color: var(--ground); }
+.foot nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
+.foot a:hover { text-decoration: underline; text-underline-offset: .3em; }
+main:has(.exit, .next, .wall, .missing) ~ .foot { margin-top: 0; }
+
+/* Takes no room of its own: sticks to the window until the footer pushes it up. */
+.to-top { position: sticky; z-index: 4; bottom: 0; display: flex; justify-content: flex-end; height: calc(3rem + var(--edge)); margin-top: calc(-3rem - var(--edge)); padding-right: var(--edge); pointer-events: none; }
+.to-top button { width: 3rem; height: 3rem; display: grid; place-items: center; background: var(--ink); color: var(--ground); box-shadow: 0 0 0 1px var(--ground); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s, scale .16s var(--out); }
+.to-top[data-shown='true'] button { opacity: 1; visibility: visible; pointer-events: auto; }
+.to-top svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+@media (max-height: 54rem) and (min-width: 64rem) {
+  .index { columns: 4; }
+  .lobby { --tallest: calc((max(100svh, 38rem) - 27.5rem) / .74); }
+}
+@media (max-width: 52rem) {
+  .wide-only { display: none; }
+  .article[data-index='true'] { grid-template-columns: minmax(0, 1fr); }
+  .article > nav { display: none; }
+  .contents { display: block; }
+  .stage-top { flex-direction: column; gap: 1.5rem; padding-top: 5rem; }
+  .index { columns: auto; display: flex; gap: 1.1rem; overflow-x: auto; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scrollbar-width: none; }
+  .outputs, .docs { grid-template-columns: minmax(0, 1fr); }
+  .wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 52vw; }
+  /* The last one is wide too where it would otherwise sit beside a hole. */
+  .wall li:nth-child(5n + 1), .wall li:last-child:nth-child(5n + 2), .wall li:last-child:nth-child(5n + 4) { grid-column: span 2; }
+  .bench { height: auto; min-height: 0; padding-top: 58svh; }
+  .bench > .fill { bottom: auto; height: calc(58svh + 9rem); }
+  .bench::before { height: calc(58svh + 9rem); }
+  .panel { position: relative; inset: auto; width: auto; }
+}
+
+/* Fingers need 44px. The text stays the same size; only the area around it grows. */
+@media (pointer: coarse) {
+  .mark { padding-block: 1rem; }
+  .bar nav > * { padding-block: .75rem; }
+  .index button, .choice span, .contents a, .about a, .after a, .back, .foot a, .code button, .panel-foot button { min-height: 2.75rem; }
+  .index button, .choice span, .contents a, .about a, .after a, .back, .foot a { display: flex; align-items: center; }
+  .code button { align-content: center; min-width: 2.75rem; }
+  .code figcaption { align-items: center; padding-block: .25rem 0; }
+  .slider input { height: 2.75rem; }
+  .panel { gap: .2rem; }
+  .foot nav { row-gap: 0; }
+}
+
+::view-transition-group(stage) { animation-duration: .55s; animation-timing-function: var(--out); }
+/* Less motion, not no feedback: things fade where they would have moved, and colors still ease. */
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .iris, .billboard-word[data-ready='true'] { animation: fade .25s ease; }
+  .bench .stage-name { translate: none !important; transition: opacity .25s; }
+  .wall p { transition: opacity .25s; }
+  button, button:active { scale: none; }
+  ::view-transition-group(*) { animation: none !important; }
+}
