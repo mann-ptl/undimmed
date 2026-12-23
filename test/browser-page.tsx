@@ -107,36 +107,62 @@ await check('a still picture gets sharper too', async () => {
 
 /** Mounts a shader on a graphics card that is too slow for it, and waits for WebGL to start. */
 const onSlowCard = async (change: object = {}) => {
-  // A second copy of the engine, which takes the browser's software WebGL for a real card.
+  // A second copy of the engine, whose card has a neutral name and takes 40 ms a picture on every computer. Real
+  // work in the shader wouldn't do: fast cards shrug it off, and software WebGL takes the processor from the threads.
   const get = HTMLCanvasElement.prototype.getContext
   HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string) {
     const context = (original as Function).call(this, type)
-    if (type === 'webgl') context.getParameter = () => 'Old card'
+    if (type === 'webgl') {
+      const { drawArrays, readPixels } = context
+      let busy = false
+      const finish = () => {
+        const end = performance.now() + (busy ? 40 : 0)
+        busy = false
+        while (performance.now() < end);
+      }
+      context.getParameter = () => 'Old card'
+      // Drawing returns at once. Reading waits for the picture, and so does the next frame.
+      context.drawArrays = (...args: unknown[]) => {
+        drawArrays.apply(context, args)
+        busy = true
+        setTimeout(finish)
+      }
+      context.readPixels = (...args: unknown[]) => {
+        finish()
+        readPixels.apply(context, args)
+      }
+    }
     return context
   } as typeof get
   const { mount } = (await import(/* @vite-ignore */ `${'../src/undimmed/engine.ts'}?slow`)) as typeof import('../src/undimmed/engine')
   const canvas = document.createElement('canvas')
   canvas.style.cssText = 'display:block;width:1000px;height:500px'
   box().append(canvas)
-  // Extra work for the card only, so that it is the slow one on every computer.
-  const main = 'void main() {'
-  const glsl = wash.program.glsl.replace(main, `${main} float n = 0.; for (int i = 0; i < 300; i++) n += sin(gl_FragCoord.x * float(i)); if (n > 1e9) discard;`)
-  const it = mount(canvas, { ...wash.program, glsl, ...change }, { scale: 1, stretch: 1, boost: 1, step: 3 }, { params: pack(wash), speed: 1, paused: false, interactive: false, renderer: 'auto' })!
-  await until(() => it.stats().renderer === 'webgl', 'WebGL first')
-  HTMLCanvasElement.prototype.getContext = get
+  const it = mount(canvas, { ...wash.program, ...change }, { scale: 1, stretch: 1, boost: 1, step: 3 }, { params: pack(wash), speed: 1, paused: false, interactive: false, renderer: 'auto' })!
+  try {
+    await until(() => it.stats().renderer === 'webgl', 'WebGL first')
+  } catch (error) {
+    it.unmount()
+    throw error
+  } finally {
+    HTMLCanvasElement.prototype.getContext = get
+  }
   return { it, size: () => it.stats().width * it.stats().height }
 }
 
 await check('a graphics card slower than JavaScript hands over', async () => {
   const { it, size } = await onSlowCard()
   let onCard = 0
-  await until(() => {
-    if (it.stats().renderer === 'cpu') return true
-    onCard = size()
-  }, 'moving to JavaScript', 12)
-  // No small first frame on the way over. Sizes are rounded, so a little under half is fine.
-  if (size() < onCard * 0.45) throw new Error(`the picture went from ${onCard} pixels to ${size()}`)
-  it.unmount()
+  try {
+    await until(() => {
+      if (it.stats().renderer === 'cpu') return true
+      onCard = size()
+    }, 'moving to JavaScript', 12)
+    // No small first frame on the way over. Sizes are rounded, so a little under half is fine.
+    if (size() < onCard * 0.45) throw new Error(`the picture went from ${onCard} pixels to ${size()}`)
+  } finally {
+    it.unmount() // or its threads would still be there for the next check
+  }
 })
 
 await check('going to another page keeps the background threads', async () => {
@@ -166,9 +192,12 @@ await check('going to another page keeps the background threads', async () => {
 await check('a slow graphics card shrinks its picture when the threads fail', async () => {
   const { it, size } = await onSlowCard({ make: () => { throw new Error('blocked') } })
   const first = size()
-  await until(() => size() < first, 'a smaller picture', 8)
-  equal(it.stats().renderer, 'webgl', 'renderer')
-  it.unmount()
+  try {
+    await until(() => size() < first, 'a smaller picture', 8)
+    equal(it.stats().renderer, 'webgl', 'renderer')
+  } finally {
+    it.unmount()
+  }
 })
 
 await check('without background threads, a slow machine gets a smaller picture', async () => {

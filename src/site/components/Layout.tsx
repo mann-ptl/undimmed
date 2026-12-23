@@ -35,6 +35,7 @@ export function Layout() {
         <nav aria-label="Main">
           <NavLink to="/components" end viewTransition>Components</NavLink>
           <NavLink to="/docs" viewTransition>Docs</NavLink>
+          {config.repo && <a className="wide-only" href={config.repo}>GitHub</a>}
           <button type="button" onClick={() => setPaused(!paused)}>
             {paused ? 'Play' : 'Pause'}<span className="wide-only"> motion</span>
           </button>
@@ -53,7 +54,7 @@ export function Layout() {
           <Link to="/about" viewTransition>About</Link>
           <Link to="/privacy" viewTransition>Privacy</Link>
           {hasContact && <Link to="/contact" viewTransition>Contact</Link>}
-          {config.repo && <a href={config.repo}>Source code</a>}
+          {config.repo && <a href={config.repo}>GitHub</a>}
           <a href="/llms.txt">For AI agents</a>
         </nav>
       </footer>

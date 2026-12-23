@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "description": "Animated hero shader backgrounds for React and any web app. They look the same with or without a GPU.",
   "license": "MIT",
+  "homepage": "https://undimmed.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mann-ptl/undimmed.git"
+  },
+  "bugs": "https://github.com/mann-ptl/undimmed/issues",
   "keywords": [
     "shader",
     "shaders",
