@@ -1,7 +1,8 @@
 // npm run test:site: builds the site, serves it, and repeats the checks that search engines and
 // is-agentic.com make. After launch, run the real one: npx is-agentic <your domain>
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { after, before, test } from 'node:test'
 import site from '../site.config.js'
@@ -115,9 +116,27 @@ test('every copied component contains the files it imports', () => {
       assert.doesNotMatch(content, /\.glsl['"]/, `${item}: ${target} imports a shader source`)
       for (const [, path] of content.matchAll(/(?:from |import\()['"](\.[^'"]+)['"]/g)) {
         const wanted = posix.join(posix.dirname(target), path)
-        assert.ok(targets.includes(`${wanted}.ts`) || targets.includes(`${wanted}.tsx`), `${item}: ${target} imports ${path}, which is not included`)
+        assert.ok(['.ts', '.tsx', '.js'].some((type) => targets.includes(wanted + type)), `${item}: ${target} imports ${path}, which is not included`)
       }
     }
+  }
+})
+
+test('copied components pass type checking after shadcn strips their leading comments', () => {
+  const root = mkdtempSync('dist/types-') // inside the project, to find React's types
+  try {
+    for (const item of readdirSync('dist/r').filter((name) => name !== 'registry.json')) {
+      for (const { target, content } of JSON.parse(readFileSync(`dist/r/${item}`, 'utf8')).files) {
+        mkdirSync(posix.dirname(`${root}/${target}`), { recursive: true })
+        writeFileSync(`${root}/${target}`, content.replace(/^(\s*\/\/.*\n)+/, ''))
+      }
+    }
+    const compilerOptions = { target: 'ES2022', lib: ['ES2023', 'DOM', 'DOM.Iterable'], module: 'ESNext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noUnusedLocals: true, noUnusedParameters: true, skipLibCheck: true, noEmit: true, types: [] }
+    writeFileSync(`${root}/tsconfig.json`, JSON.stringify({ compilerOptions, include: ['components'] }))
+    const { status, stdout, stderr } = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', root], { encoding: 'utf8' })
+    assert.equal(status, 0, stdout + stderr)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
   }
 })
 

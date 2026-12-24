@@ -9,9 +9,8 @@ const local = (source) => source.replace(/(from '|import\(')(\.[^']+)\.js'/g, "$
 export function registry(catalog) {
   const file = (name, content) => ({ path: `undimmed/${name}`, content, type: 'registry:component', target: `components/undimmed/${name}` })
   const shared = ['engine.ts', 'pool.ts', 'define.ts', 'attach.ts', 'react.tsx'].map((name) => file(name, local(read(name))))
-  // Generated code: small enough to read, not worth type-checking in someone else's project.
-  const generated = (code) => `// @ts-nocheck\n${code.trimEnd()}\n`
-  shared.push(file('lib.ts', generated(compileLib(read('shaders/lib.glsl')))))
+  // Generated code is untyped, so it ships as JavaScript with a declaration: shadcn strips a leading @ts-nocheck.
+  shared.push(file('lib.js', compileLib(read('shaders/lib.glsl'))))
   const items = catalog.map((entry) => {
     const definition = local(read(`shaders/${entry.slug}.ts`)).replace("'../define'", "'./define'").replace("'./" + entry.slug + ".glsl'", `'./${entry.slug}.program'`)
     return {
@@ -22,7 +21,8 @@ export function registry(catalog) {
       description: `${entry.kind}. ${entry.about}`,
       files: [
         ...shared,
-        file(`${entry.slug}.program.ts`, generated(compileModule(read(`shaders/${entry.slug}.glsl`), './lib'))),
+        file(`${entry.slug}.program.js`, compileModule(read(`shaders/${entry.slug}.glsl`), './lib')),
+        file(`${entry.slug}.program.d.ts`, "import type { Program } from './engine'\n\ndeclare const program: Program\nexport default program\n"),
         file(`${entry.slug}.tsx`, `'use client'\n${definition.replace('export default /* @__PURE__ */ define(', "import { hero } from './react'\n\nexport const " + entry.name + ' = hero(define(').trimEnd()})\n`),
       ],
     }

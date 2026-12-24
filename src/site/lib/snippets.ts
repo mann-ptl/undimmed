@@ -49,7 +49,7 @@ export function snippet(way: Way, entry: Entry, tuning = defaults(entry)): { lab
     case 'html':
       return [{ label: 'index.html', code: `${SCRIPT}\n\n${tag(entry, tuning)}` }]
     case 'vue':
-      return [install, { label: 'Hero.vue', code: `<script setup>\nimport 'undimmed/element'\n</script>\n\n<template>\n${tag(entry, tuning, '  ')}\n</template>` }]
+      return [install, { label: 'Hero.vue', code: `<script setup lang="ts">\nimport 'undimmed/element'\n</script>\n\n<template>\n${tag(entry, tuning, '  ')}\n</template>` }]
     case 'shadcn':
       return [
         { label: 'Terminal', code: `npx shadcn@latest add ${config.url}/r/${entry.slug}.json` },
@@ -65,7 +65,7 @@ const textRule = (entry: Entry, colors: readonly string[]) =>
 
 const steps = (react: string, html: string, text: string) => `1. Look at the project first. Find the hero (the first full-width section of the landing page), the framework and the package manager.
 2. Install the package with the project's own package manager, for example \`npm install undimmed\`. It has no other dependencies. For a page with no build step, use the script tag below instead.
-3. Make the shader the hero's outer element. Move the existing headline, text and buttons inside it unchanged. Keep the section's semantics, ids and classes.
+3. Make the shader the hero's outer element. Move the existing headline, text and buttons inside it unchanged. Keep the section's semantics, ids and classes, but if it uses flexbox or grid, move those styles and the minimum height to a div inside the shader.
 
 React or Next.js (no 'use client' or dynamic import needed):
 

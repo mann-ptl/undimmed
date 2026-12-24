@@ -79,7 +79,7 @@ Attributes have the same names as the React props. Separate colors with spaces, 
 ## Vue
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import 'undimmed/element'
 </script>
 
@@ -128,6 +128,8 @@ background.update({ speed: 1 }) // replaces the settings
 background.remove() // cleans up
 ```
 
+In TypeScript, write `document.querySelector<HTMLElement>('.hero')!`, because `attach` doesn't accept `null`.
+
 ## Copy the source instead
 
 If you use shadcn/ui and would rather own the code, add a shader as source files. They have no dependency on the package.
@@ -135,6 +137,8 @@ If you use shadcn/ui and would rather own the code, add a shader as source files
 ```sh
 npx shadcn@latest add https://undimmed.dev/r/haze.json
 ```
+
+If you added a shader before and your build reports type errors in `lib.ts` or a `.program.ts` file, delete those files and add the shader again.
 
 ## Settings
 
@@ -149,6 +153,18 @@ Every shader accepts these. Each one also has its own settings, such as `spread`
 | `paused` | `false` | Stops the animation where it is |
 | `renderer` | `auto` | `auto` uses the GPU when there is one. `cpu` always uses JavaScript. `webgl` also accepts software drivers |
 | `onStats` | None | React only. Called twice a second with the renderer, resolution and frame time |
+
+## Layout
+
+To center or arrange your content, put the flexbox or grid on an element inside the shader, not on the shader itself. In Safari, a headline laid out by `<undimmed-hero>` itself can jump to the top when a framework creates the tag.
+
+```html
+<undimmed-hero shader="haze" style="display: block; background: #070d12">
+  <div style="display: grid; place-items: center; min-height: 100svh">
+    <h1>Your headline</h1>
+  </div>
+</undimmed-hero>
+```
 
 ## Text on top
 
@@ -171,7 +187,7 @@ Visitors who ask their system for less motion get one still frame. If your page 
 
 ## Content Security Policy
 
-A strict policy works. Without a GPU, shaders look sharper if you allow `worker-src blob:`, because the background threads start from a blob. If you don't, they draw on the page's own thread at a lower resolution, and the browser logs that it blocked a worker. The film grain needs `img-src data:`. If your server renders the React components, their `style` attributes need `style-src 'unsafe-inline'`, as with any React inline style.
+A strict policy works. Without a GPU, shaders look sharper if you allow `blob:` in both `worker-src` and `script-src`, because the background threads start from a blob and load each shader from another. If either is missing, they draw on the page's own thread at a lower resolution, and the browser logs what it blocked. The film grain needs `img-src data:`. If your server renders the React components, their `style` attributes need `style-src 'unsafe-inline'`, as with any React inline style.
 
 ## Browser support
 
