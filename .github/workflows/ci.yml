@@ -27,3 +27,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.script }}
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.repository == 'mann-ptl/undimmed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The server runs its own deploy script for this key, whatever command is sent.
+      - env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          echo "$KEY" > ~/.ssh/key
+          echo "$HOSTS" > ~/.ssh/known_hosts
+          ssh -o BatchMode=yes -i ~/.ssh/key "$TARGET"
