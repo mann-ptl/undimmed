@@ -112,6 +112,8 @@ For maintainers. Versions follow [Semantic Versioning](https://semver.org): `fix
 2. Open a pull request called `chore: release 1.2.3` and merge it.
 3. On the updated `main`, run `npm publish`, then `git tag v1.2.3` and `git push origin v1.2.3`.
 4. Run `gh release create v1.2.3 --generate-notes`.
-5. Deploy the site from the tag: `npm ci`, `npm run build`, then restart `npm start`. Do it after publishing, because the site's install commands and script tags name the new version.
+5. Open the CI run for the merge on `main` and choose **Re-run failed jobs** to deploy the site. Its deploy job fails until the new version is on npm, because the site's script tags name that version.
+
+Every other merge to `main` deploys the site by itself once the checks pass.
 
 A static host also works for the site, but then agents get markdown only at the `.md` addresses and not from an `Accept: text/markdown` header.
