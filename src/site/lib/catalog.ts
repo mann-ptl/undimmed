@@ -72,6 +72,8 @@ export const catalog: Entry[] = [
     'Behind each boat are the two sets of waves that every ship leaves, meeting along the edge of a V. The boats change course to pass your pointer, and their wakes bend with them. Most of the water stays calm, which leaves room for text.'),
   entry('Crescent', [0, 0], 'Eclipse shadow background', 'Hundreds of crescent suns under a tree.',
     'During a partial eclipse, every gap between leaves projects its own picture of the bitten sun. Your pointer is the moon: move it and all the crescents turn together, or hold it in the middle and they close into rings.'),
+  entry('Strata', [1, 0], 'Layered paper background', 'Soft layers, each casting a shadow on the next.',
+    'A single smooth slope is cut into steps, and every step fades from a lit edge into shade. In its own pale colors it is quiet enough to sit behind a whole page. Two darker colors turn it into something heavier.'),
   entry('Prism', [0, 3], 'Light refraction background', 'One line of light split into three.',
     'Three thin waves run together, turn white where they overlap, then fan apart. Most of the picture stays black, so text can go almost anywhere.'),
   entry('Dunes', [0, 2], 'Layered landscape background', 'Layered ridges fading into warm mist.',
