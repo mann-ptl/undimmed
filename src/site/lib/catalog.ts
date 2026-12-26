@@ -58,6 +58,8 @@ export const catalog: Entry[] = [
     'Contour lines spread and gather as the land under them changes, with every fifth line heavier and the summit ringed in red. The pointer raises a hill of its own. It suits outdoor brands, maps and data products.'),
   entry('Hoop', [0, 3], 'Colored shadow background', 'One hoop, three lamps, three colored shadows.',
     'Each lamp throws its own shadow of the same slowly tilting hoop, and the colors mix where they cross. Edges are sharp near the wall and soft away from it. Your pointer moves the lamps. It is one calm shape on a plain page, so it suits almost any brand: change the four colors and it can be loud, pastel, dark or black and white.'),
+  entry('Twist', [0, 1], 'Line wave background', 'A band of fine threads, turning over on itself.',
+    'The threads gather into a bright edge where the band curls, and the ones further away go dim. Most of the frame stays dark, so text has room. Fewer threads make it bolder.'),
   entry('Meander', [0, 4], 'River map background', 'A river that keeps moving, and the beds it leaves behind.',
     'Seen from the air, each bend grows and shifts at its own pace, and every few seconds the river leaves another colored bed behind. Point near it and it bends towards you, off its old course. It keeps to the right on wide screens, so a left-aligned headline has room.'),
   entry('Bloom', [0, 2], 'Glowing flower background', 'A slow flower, lit from the heart.',

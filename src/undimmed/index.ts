@@ -24,6 +24,7 @@ import sail from './shaders/sail.js'
 import silk from './shaders/silk.js'
 import smoke from './shaders/smoke.js'
 import strata from './shaders/strata.js'
+import twist from './shaders/twist.js'
 import wake from './shaders/wake.js'
 import wash from './shaders/wash.js'
 import { hero } from './react.js'
@@ -57,5 +58,6 @@ export const Sail = /* @__PURE__ */ hero(sail)
 export const Silk = /* @__PURE__ */ hero(silk)
 export const Smoke = /* @__PURE__ */ hero(smoke)
 export const Strata = /* @__PURE__ */ hero(strata)
+export const Twist = /* @__PURE__ */ hero(twist)
 export const Wake = /* @__PURE__ */ hero(wake)
 export const Wash = /* @__PURE__ */ hero(wash)
