@@ -4,6 +4,7 @@ import bloom from './shaders/bloom.js'
 import bokeh from './shaders/bokeh.js'
 import caustics from './shaders/caustics.js'
 import chrome from './shaders/chrome.js'
+import contour from './shaders/contour.js'
 import crescent from './shaders/crescent.js'
 import dither from './shaders/dither.js'
 import dunes from './shaders/dunes.js'
@@ -33,6 +34,7 @@ export const Bloom = /* @__PURE__ */ hero(bloom)
 export const Bokeh = /* @__PURE__ */ hero(bokeh)
 export const Caustics = /* @__PURE__ */ hero(caustics)
 export const Chrome = /* @__PURE__ */ hero(chrome)
+export const Contour = /* @__PURE__ */ hero(contour)
 export const Crescent = /* @__PURE__ */ hero(crescent)
 export const Dither = /* @__PURE__ */ hero(dither)
 export const Dunes = /* @__PURE__ */ hero(dunes)

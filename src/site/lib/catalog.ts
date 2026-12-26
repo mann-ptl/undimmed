@@ -52,6 +52,8 @@ export const catalog: Entry[] = [
     'Hard white reflections slide over dark steel, with a thin tint where they meet. Set the edge tint to your brand color and leave the rest alone.'),
   entry('Lava', [0, 3], 'Lava lamp background', 'Molten blobs that merge, split and rise.',
     'Hot shapes join and part as they climb, and the pointer adds one of its own. Swap the reds for blues or greens and it stops looking like heat.'),
+  entry('Contour', [0, 2], 'Topographic map background', 'A map of hills that are slowly on the move.',
+    'Contour lines spread and gather as the land under them changes, with every fifth line heavier and the summit ringed in red. The pointer raises a hill of its own. It suits outdoor brands, maps and data products.'),
   entry('Hoop', [0, 3], 'Colored shadow background', 'One hoop, three lamps, three colored shadows.',
     'Each lamp throws its own shadow of the same slowly tilting hoop, and the colors mix where they cross. Edges are sharp near the wall and soft away from it. Your pointer moves the lamps. It is one calm shape on a plain page, so it suits almost any brand: change the four colors and it can be loud, pastel, dark or black and white.'),
   entry('Meander', [0, 4], 'River map background', 'A river that keeps moving, and the beds it leaves behind.',
