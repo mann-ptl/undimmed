@@ -23,6 +23,10 @@
     "stretch": 70,
     "em": 3.35
   },
+  "Contour": {
+    "stretch": 62.3,
+    "em": 3.35
+  },
   "Crescent": {
     "stretch": 62,
     "em": 3.63
@@ -41,6 +45,10 @@
   },
   "Eclipsed": {
     "stretch": 63.3,
+    "em": 3.35
+  },
+  "Engrave": {
+    "stretch": 65,
     "em": 3.35
   },
   "Fluted": {
@@ -91,12 +99,24 @@
     "stretch": 91,
     "em": 3.355
   },
+  "Sail": {
+    "stretch": 125,
+    "em": 2.825
+  },
   "Silk": {
     "stretch": 125,
     "em": 2.845
   },
   "Smoke": {
     "stretch": 87.5,
+    "em": 3.35
+  },
+  "Strata": {
+    "stretch": 82.8,
+    "em": 3.35
+  },
+  "Twist": {
+    "stretch": 103.8,
     "em": 3.35
   },
   "Undimmed": {
