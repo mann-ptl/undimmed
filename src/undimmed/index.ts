@@ -20,6 +20,7 @@ import lava from './shaders/lava.js'
 import meander from './shaders/meander.js'
 import prism from './shaders/prism.js'
 import ripple from './shaders/ripple.js'
+import sail from './shaders/sail.js'
 import silk from './shaders/silk.js'
 import smoke from './shaders/smoke.js'
 import wake from './shaders/wake.js'
@@ -51,6 +52,7 @@ export const Lava = /* @__PURE__ */ hero(lava)
 export const Meander = /* @__PURE__ */ hero(meander)
 export const Prism = /* @__PURE__ */ hero(prism)
 export const Ripple = /* @__PURE__ */ hero(ripple)
+export const Sail = /* @__PURE__ */ hero(sail)
 export const Silk = /* @__PURE__ */ hero(silk)
 export const Smoke = /* @__PURE__ */ hero(smoke)
 export const Wake = /* @__PURE__ */ hero(wake)

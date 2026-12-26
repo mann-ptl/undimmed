@@ -48,6 +48,8 @@ export const catalog: Entry[] = [
     'The corona shifts around a disc that stays dark, which leaves a calm place in the middle for a short headline. Move the pointer and the bright spot on the rim leans towards it.'),
   entry('Smoke', [0, 1], 'Ink smoke background', 'Ink curling through water, stained at the edges.',
     'Dark ink folds through a pale ground with a second color bleeding at its edges. It works for editorial, fashion and studio sites that want movement on a light page.'),
+  entry('Sail', [0, 3], 'Flowing ribbon background', 'A sheet of color curling down one side of the page.',
+    'One long sheet turns slowly and shows its other face, with fine streaks running along it. It stays on the right of a wide screen, so the left is clear for a headline and a button. Set the first color to your page and the sheet has no visible frame.'),
   entry('Chrome', [0, 2], 'Liquid metal background', 'Liquid metal under a studio softbox.',
     'Hard white reflections slide over dark steel, with a thin tint where they meet. Set the edge tint to your brand color and leave the rest alone.'),
   entry('Lava', [0, 3], 'Lava lamp background', 'Molten blobs that merge, split and rise.',
