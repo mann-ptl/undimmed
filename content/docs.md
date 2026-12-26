@@ -52,7 +52,7 @@ This works in any page you can add a script tag to, including WordPress, Webflow
 ```html
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/undimmed@1.0.0/dist-lib/element.js"
+  src="https://cdn.jsdelivr.net/npm/undimmed@1.1.0/dist-lib/element.js"
 ></script>
 
 <undimmed-hero
