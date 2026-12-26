@@ -6,7 +6,7 @@ uniform float width;
 uniform float folds;
 uniform float streaks;
 tint(c1, 1.);
-float o = x - .27 * max(A - .8, 0.);
+float o = x - .45 * max(A - .8, 0.);
 float p = o * .55 - y * .835, q = o * .835 + y * .55;
 float turn = p * 1.25 * folds + t * .1 + .45 * sin(p * 1.3 + t * .08) + m * my * .5 - .5;
 float mid = .09 * sin(p * 1.7 + t * .07) + .1 * p, w = width * (.36 + .06 * sin(p * 1.1 + 1.)), face = cos(turn), deep = sin(turn);
