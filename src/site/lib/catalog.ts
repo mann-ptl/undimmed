@@ -84,6 +84,8 @@ export const catalog: Entry[] = [
     'Three curtains with a sharp lower edge and fine vertical rays that fade upwards. The bottom of the picture stays dark.'),
   entry('Blinds', [1, 0], 'Window light background', 'Afternoon sun through a slatted window.',
     'Two panes of slatted light lie across a plain wall and drift with the hour. It is one of the cheapest shaders to draw.'),
+  entry('Engrave', [0, 1], 'Engraved lines background', 'A draped sheet, drawn only in lines of ink.',
+    'The lines swell in the shade and thin out in the light, as on a banknote. There are just two colors, paper and ink, so it takes on any brand at once. The pointer presses a dent into the sheet.'),
   entry('Bokeh', [0, 1], 'Bokeh lights background', 'Out-of-focus city lights.',
     'Five depths of soft discs drift at their own speeds and gather along a street line. Moving the pointer shifts the near ones more than the far ones.'),
   entry('Ripple', [1, 0], 'Water ripple background', 'Rings crossing on still water.',

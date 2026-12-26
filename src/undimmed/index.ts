@@ -9,6 +9,7 @@ import crescent from './shaders/crescent.js'
 import dither from './shaders/dither.js'
 import dunes from './shaders/dunes.js'
 import eclipse from './shaders/eclipse.js'
+import engrave from './shaders/engrave.js'
 import fluted from './shaders/fluted.js'
 import foliage from './shaders/foliage.js'
 import halftone from './shaders/halftone.js'
@@ -39,6 +40,7 @@ export const Crescent = /* @__PURE__ */ hero(crescent)
 export const Dither = /* @__PURE__ */ hero(dither)
 export const Dunes = /* @__PURE__ */ hero(dunes)
 export const Eclipse = /* @__PURE__ */ hero(eclipse)
+export const Engrave = /* @__PURE__ */ hero(engrave)
 export const Fluted = /* @__PURE__ */ hero(fluted)
 export const Foliage = /* @__PURE__ */ hero(foliage)
 export const Halftone = /* @__PURE__ */ hero(halftone)

@@ -47,6 +47,10 @@
     "stretch": 63.3,
     "em": 3.35
   },
+  "Engrave": {
+    "stretch": 65,
+    "em": 3.35
+  },
   "Fluted": {
     "stretch": 83.3,
     "em": 3.35
