@@ -4,7 +4,7 @@ uniform vec3 c3; // lit edge
 uniform float layers;
 uniform float swell;
 uniform float depth;
-float s = t * .1, h = y * .9 - x * .38, e = .012;
+float s = t * .1, h = y * .9 - x * .38;
 // One smooth height, cut into steps. Each step fades from its lit edge down into the shadow of the next.
 float f = h + swell * (.16 * sin(x * 2.1 + y * 1.1 + s) + .07 * sin(x * 4.3 - y * 1.7 - s * 1.4));
 f += m * .1 * exp(-((x - mx) * (x - mx) + (y - my) * (y - my)) * 9.);
